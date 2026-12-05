@@ -1,4 +1,4 @@
-# Kata 6 · Acceso a bases de datos
+# Kata 6
 
 ## Objetivo de la entrega
 
@@ -22,11 +22,7 @@ El proyecto se gestiona con Maven y MySQL se despliega con Docker Compose. Es ne
    ```
 3. Cuando los contenedores estén en verde, ejecutar la clase `software.ulpgc.katas.Main` desde IntelliJ.
 
-El `Main` abre dos conexiones; desde el Docker Desktop abrimos el `http://localhost:8080` y vemos el Adminer ejecutándose en el navegador.
-
-## Instrucciones para comprobar
-
-Con Docker Desktop abierto y con `mysql` y `adminer` en verde, ejecutar `Main`. En la consola aparecen las personas leídas desde MySQL, por ejemplo:
+Al ejecutar `Main` se abren dos conexiones. En la consola aparecen las personas leídas desde MySQL, por ejemplo:
 
 ```
 Person[id=1, name=Carlos, birthday=...]
@@ -91,8 +87,8 @@ Main --> PersonStore (puerto) --> SqlPersonStore (adaptador) --> Connection
 - **Person**: modelo de dominio, un `record` con `id`, `name` y `birthday` (`Instant`). No sabe nada de SQL.
 - **PersonStore**: puerto de salida. Dice qué necesita la aplicación (cargar todas las personas, cargar una por id y guardar una o varias), no cómo se hace. Extiende `Closeable` para poder usarlo en un `try-with-resources`.
 - **SqlPersonStore**: adaptador. Recibe la conexión y el dialecto. En el constructor desactiva el autocommit, prepara el insert y crea la tabla. Convierte cada fila del `ResultSet` en un `Person` mediante métodos privados, de modo que el `ResultSet` nunca sale de la clase. Los `store` hacen `commit` al final, así que si algo falla a mitad de una lista no queda nada a medias. `close` cierra los statements y la conexión.
-- **SqlDialect**: interfaz interna con las sentencias de cada motor (idea de Abstract Factory): el adaptador siempre hace lo mismo y el dialecto le da el SQL concreto.
-- **SqliteDialect / MySqlDialect**: cambian los tipos de la tabla y el upsert (`ON CONFLICT ... DO UPDATE` en SQLite y `ON DUPLICATE KEY UPDATE` en MySQL). Las consultas de lectura son iguales.
+- **SqlDialect**: interfaz interna con las sentencias de cada motor (Abstract Factory): el adaptador siempre hace lo mismo y el dialecto le da el SQL concreto.
+- **SqliteDialect / MySqlDialect**: cambian los tipos de la tabla. Las consultas de lectura son iguales.
 
 ### Tabla `people`
 
@@ -113,7 +109,7 @@ Las credenciales son solo de desarrollo local para el contenedor de la kata.
 
 ## Repetición de la kata
 
-La kata se ha repetido tres veces con el mismo alcance y la misma secuencia de commits (conexión, tabla, inserción y lectura, modelo, puerto, adaptador, dialecto SQLite, MySQL con Docker, dialecto MySQL y migración):
+La kata se ha repetido tres veces:
 
 | Rama           | Contenido                                  |
 |----------------|--------------------------------------------|
@@ -147,10 +143,10 @@ La kata se ha repetido tres veces con el mismo alcance y la misma secuencia de c
 
 ## Evidencias de verificación y pruebas
 
-- Se comprobó que, sin el driver en el `pom.xml`, la conexión falla con `SQLException` (*No suitable driver*), porque `java.sql` es solo la interfaz; al añadir `sqlite-jdbc` se crea `people.db`.
+- Se comprobó que, sin el driver en el `pom.xml`, la conexión falla con `SQLException`, porque `java.sql` es solo la interfaz; al añadir `sqlite-jdbc` se crea `people.db`.
 - Se comprobó en DB Browser que la tabla `people` se crea y que las personas insertadas aparecen.
 - Se comprobó que volver a ejecutar no duplica filas: el upsert actualiza la persona si el id ya existe.
-- Se comprobó que `docker compose up -d` deja `mysql` y `adminer` en verde.
+- Se comprobó que `docker compose up --build -d` deja `mysql` y `adminer` en verde.
 - Se comprobó que, sin `mysql-connector-j`, la migración falla, y que al añadirlo las personas de SQLite aparecen en la tabla `people` de MySQL (consola y Adminer).
 
 ## Atajos de teclado utilizados
@@ -161,7 +157,6 @@ La kata se ha repetido tres veces con el mismo alcance y la misma secuencia de c
 | Alt + Ins       | Crear un nuevo package, clase o archivo.                            |
 | Control + K     | Abrir la ventana de commit para escribir el mensaje.                |
 | Control + Enter | Confirmar y realizar el commit.                                     |
-| Alt + 9         | Abrir la ventana de Git para ver ramas y commits.                   |
 
 ## Vídeo explicativo
 
