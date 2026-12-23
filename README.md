@@ -160,4 +160,4 @@ La kata se ha repetido tres veces:
 
 ## Vídeo explicativo
 
-Enlace en YouTube: *(pendiente de añadir)*
+Enlace en YouTube: https://www.youtube.com/watch?v=4TsOA7whoWc&list=PLbpEIDBJLaIE&index=6 
