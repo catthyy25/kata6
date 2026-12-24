@@ -161,3 +161,7 @@ La kata se ha repetido tres veces:
 ## Vídeo explicativo
 
 Enlace en YouTube: https://www.youtube.com/watch?v=4TsOA7whoWc&list=PLbpEIDBJLaIE&index=6 
+
+## Información extra
+
+**Creado por:** Cathaysa María Moreno Cabrera. 
